@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulateur Bac S2 - Sénégal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; padding: 20px; }
+        .card { border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .result-box { font-size: 1.5rem; font-weight: bold; color: #2c3e50; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card p-4">
+                <h2 class="text-center mb-4 text-primary">Simulateur de Moyenne Bac S2</h2>
+                <form id="calcForm">
+                    <div class="row g-3">
+                        <!-- Matières Principales -->
+                        <div class="col-md-6">
+                            <label class="form-label">Mathématiques (Coeff 5)</label>
+                            <input type="number" step="0.01" class="form-control note" data-coeff="8" placeholder="Note /20" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Sciences Physiques (Coeff 6)</label>
+                            <input type="number" step="0.01" class="form-control note" data-coeff="8" placeholder="Note /20" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">SVT (Coeff 6)</label>
+                            <input type="number" step="0.01" class="form-control note" data-coeff="6" placeholder="Note /20" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Français (Coeff 3)</label>
+                            <input type="number" step="0.01" class="form-control note" data-coeff="3" placeholder="Note /20" required>
+                        </div>
+                        <!-- Matières Secondaires -->
+                        <div class="col-md-4">
+                            <label class="form-label">Philosophie (2)</label>
+                            <input type="number" step="0.01" class="form-control note" data-coeff="2" placeholder="Note" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Hist-Géo (2)</label>
+                            <input type="number" step="0.01" class="form-control note" data-coeff="2" placeholder="Note" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Anglais (2)</label>
+                            <input type="number" step="0.01" class="form-control note" data-coeff="2" placeholder="Note" required>
+                        </div>
+                    </div>
+                        <div class="col-md-4">
+                            <label class="form-label">EPS (1)</label>
+                            <input type="number" step="0.01" class="form-control note" data-coeff="1" placeholder="Note" required>
+                        </div>
+                    </div>
+                        
+
+                    <div class="text-center mt-4">
+                        <button type="button" onclick="calculerMoyenne()" class="btn btn-primary btn-lg w-100">Calculer la Moyenne</button>
+                    </div>
+                </form>
+
+                <div id="resultArea" class="mt-4 text-center d-none">
+                    <hr>
+                    <p class="mb-1">Votre moyenne estimée :</p>
+                    <div id="moyenneAffichage" class="result-box">0.00 / 20</div>
+                    <div id="mentionAffichage" class="badge p-2 mt-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function calculerMoyenne() {
+    const inputs = document.querySelectorAll('.note');
+    let totalPoints = 0;
+    let totalCoeffs = 0;
+
+    inputs.forEach(input => {
+        const note = parseFloat(input.value) || 0;
+        const coeff = parseInt(input.getAttribute('data-coeff'));
+        totalPoints += (note * coeff);
+        totalCoeffs += coeff;
+    });
+
+    const moyenne = totalPoints / totalCoeffs;
+    
+    // Affichage des résultats
+    const resultArea = document.getElementById('resultArea');
+    const moyenneAffichage = document.getElementById('moyenneAffichage');
+    const mentionAffichage = document.getElementById('mentionAffichage');
+
+    resultArea.classList.remove('d-none');
+    moyenneAffichage.innerText = moyenne.toFixed(2) + " / 20";
+
+    // Logique des mentions
+    if (moyenne >= 16) {
+        mentionAffichage.innerText = "Mention Très Bien";
+        mentionAffichage.className = "badge bg-success mt-2";
+    } else if (moyenne >= 14) {
+        mentionAffichage.innerText = "Mention Bien";
+        mentionAffichage.className = "badge bg-primary mt-2";
+    } else if (moyenne >= 12) {
+        mentionAffichage.innerText = "Mention Assez Bien";
+        mentionAffichage.className = "badge bg-info mt-2";
+    } else if (moyenne >= 9,50) {
+        mentionAffichage.innerText = "Passable";
+        mentionAffichage.className = "badge bg-secondary mt-2";
+    } else if (moyenne >= 8) {
+        mentionAffichage.innerText = "Second Groupe (Oral)";
+        mentionAffichage.className = "badge bg-warning text-dark mt-2";
+    } else {
+        mentionAffichage.innerText = "Ajourné";
+        mentionAffichage.className = "badge bg-danger mt-2";
+    }
+}
+</script>
+
+</body>
+</html>
